@@ -39,9 +39,11 @@ in
       onActivation.autoUpdate = true;
       onActivation.extraFlags = [ "--force" ];
       taps = [
+         "atlassian/acli"
          "crowdstrike/foundry-cli"
       ];
       brews = [
+         "atlassian/acli/acli"
          "atuin"
          "crowdstrike/foundry-cli/foundry"
          "bat"
