@@ -52,7 +52,6 @@ in
          "nvm"
          "pyenv"
          "starship"
-         "tldr"
          "uv"
          "zoxide"
       ];
