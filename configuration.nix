@@ -1,3 +1,7 @@
+{ username, ... }:
+let
+   homeDir = "/Users/${username}";
+in
 {
    # Determinate already manages the Nix daemon, so nix-darwin shouldn't.
    nix.enable = false;
@@ -5,10 +9,10 @@
    nixpkgs.config.allowUnfree  = true;
    nixpkgs.hostPlatform       = "aarch64-darwin";
 
-   system.primaryUser = "christian.holton";
-   
-   users.users."christian.holton" = {
-      home = "/Users/christian.holton";
+   system.primaryUser = username;
+
+   users.users.${username} = {
+      home = homeDir;
    };
    system.stateVersion = 6;
    system.defaults = {
@@ -26,7 +30,7 @@
    };
    nix-homebrew = {
       enable = true;
-      user = "christian.holton";
+      user = username;
       autoMigrate = true;
    };
    homebrew = {
