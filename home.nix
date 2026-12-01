@@ -6,8 +6,8 @@ let
 in
 
 {
-    # home.username / home.homeDirectory come from flake.nix: configuration.nix's
-    # user on macOS, $USER / $HOME on Linux.
+    # home.username / home.homeDirectory come from flake.nix: the installing user
+    # ($SUDO_USER / $USER) on macOS, $USER / $HOME on Linux.
     home.stateVersion = "24.11";
     home.packages = with pkgs; [
         # nix tooling
@@ -92,11 +92,11 @@ in
             [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
             # 1Password plugins
-            [[ -f /Users/christian.holton/.config/op/plugins.sh ]] && source /Users/christian.holton/.config/op/plugins.sh
+            [[ -f ${config.home.homeDirectory}/.config/op/plugins.sh ]] && source ${config.home.homeDirectory}/.config/op/plugins.sh
 
             # Google Cloud SDK
-            if [ -f '/Users/christian.holton/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/christian.holton/Downloads/google-cloud-sdk/path.zsh.inc'; fi
-            if [ -f '/Users/christian.holton/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/christian.holton/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
+            if [ -f '${config.home.homeDirectory}/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '${config.home.homeDirectory}/Downloads/google-cloud-sdk/path.zsh.inc'; fi
+            if [ -f '${config.home.homeDirectory}/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '${config.home.homeDirectory}/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
 
             # VSCode shell integration
             [[ "$TERM_PROGRAM" == "vscode" || "$TERM_PROGRAM" == "code" ]] && . "$(code --locate-shell-integration-path zsh)"

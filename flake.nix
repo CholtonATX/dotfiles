@@ -42,15 +42,26 @@
     }) [ "x86_64" "aarch64" ]);
 
 
-    darwinConfigurations."dotfiles" = nix-darwin.lib.darwinSystem {
-      modules = [ 
+    # macOS: the installing user comes from $SUDO_USER (darwin-rebuild runs under sudo),
+    # falling back to $USER. Needs --impure (see rebuild.sh).
+    darwinConfigurations."dotfiles" = let
+      sudoUser = builtins.getEnv "SUDO_USER";
+      envUser = builtins.getEnv "USER";
+      candidate = if sudoUser != "" then sudoUser else envUser;
+      username =
+        if candidate == "" || candidate == "root"
+        then throw "Cannot determine the installing user; run rebuild.sh (sudo + --impure)"
+        else candidate;
+    in nix-darwin.lib.darwinSystem {
+      specialArgs = { inherit username; };
+      modules = [
         ./configuration.nix 
         nix-homebrew.darwinModules.nix-homebrew
         home-manager.darwinModules.home-manager
         {
           home-manager.useGlobalPkgs            = true;
           home-manager.useUserPackages          = true;
-          home-manager.users."christian.holton" = import ./home.nix;
+          home-manager.users.${username} = import ./home.nix;
         }
         ];
     };

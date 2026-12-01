@@ -1,3 +1,7 @@
+{ username, ... }:
+let
+   homeDir = "/Users/${username}";
+in
 {
    # Determinate already manages the Nix daemon, so nix-darwin shouldn't.
    nix.enable = false;
@@ -5,10 +9,10 @@
    nixpkgs.config.allowUnfree  = true;
    nixpkgs.hostPlatform       = "aarch64-darwin";
 
-   system.primaryUser = "christian.holton";
-   
-   users.users."christian.holton" = {
-      home = "/Users/christian.holton";
+   system.primaryUser = username;
+
+   users.users.${username} = {
+      home = homeDir;
    };
    system.stateVersion = 6;
    system.defaults = {
@@ -26,7 +30,7 @@
    };
    nix-homebrew = {
       enable = true;
-      user = "christian.holton";
+      user = username;
       autoMigrate = true;
    };
    homebrew = {
@@ -70,6 +74,15 @@
          "visual-studio-code"
          "wezterm"
       ];
+   };
+   # Weekday 9:00 local CrowdStrike Falcon daily report. Script and prompt live
+   # outside this public repo in ~/crowdstrike-daily (reports name employees).
+   launchd.user.agents.crowdstrike-daily.serviceConfig = {
+      Label = "io.portx.crowdstrike-daily";
+      ProgramArguments = [ "/bin/bash" "${homeDir}/crowdstrike-daily/run.sh" ];
+      StartCalendarInterval = map (day: { Weekday = day; Hour = 9; Minute = 0; }) [ 1 2 3 4 5 ];
+      StandardOutPath = "${homeDir}/crowdstrike-daily/reports/launchd.out.log";
+      StandardErrorPath = "${homeDir}/crowdstrike-daily/reports/launchd.err.log";
    };
    security.pam.services.sudo_local.touchIdAuth = true;
 }

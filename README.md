@@ -16,10 +16,10 @@ First run (installs `darwin-rebuild`):
 ```sh
 git clone https://github.com/CholtonATX/dotfiles ~/github/dotfiles
 ln -sfn ~/github/dotfiles ~/.dotfiles
-sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --flake ~/.dotfiles#dotfiles
+sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --impure --flake ~/.dotfiles#dotfiles
 ```
 
-After that, run `./rebuild.sh`.
+After that, run `./rebuild.sh`. The macOS user is whoever runs it (`$SUDO_USER`, falling back to `$USER`); `--impure` lets the flake read it.
 
 ## Linux (Ubuntu)
 
