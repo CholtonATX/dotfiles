@@ -1,10 +1,15 @@
-{ username, ... }:
+{ username, lib, ... }:
 let
    homeDir = "/Users/${username}";
+   # Same marker nix-darwin's own activation check uses. Needs --impure (see rebuild.sh).
+   isDeterminate = builtins.pathExists "/usr/local/bin/determinate-nixd";
 in
 {
-   # Determinate already manages the Nix daemon, so nix-darwin shouldn't.
-   nix.enable = false;
+   # Determinate manages its own daemon; on the official installer nix-darwin manages Nix.
+   nix.enable = !isDeterminate;
+   nix.settings = lib.mkIf (!isDeterminate) {
+      experimental-features = [ "nix-command" "flakes" ];
+   };
 
    nixpkgs.config.allowUnfree  = true;
    nixpkgs.hostPlatform       = "aarch64-darwin";
