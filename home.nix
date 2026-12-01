@@ -53,7 +53,6 @@ in
         # CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
         BASH_MAX_TIMEOUT_MS = "1800000";
     } // lib.optionalAttrs isDarwin {
-        HOMEBREW_REQUIRE_TAP_TRUST = "1";
         PYTORCH_ENABLE_MPS_FALLBACK = "1";
     };
 
