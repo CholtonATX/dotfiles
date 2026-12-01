@@ -75,5 +75,14 @@ in
          "wezterm"
       ];
    };
+   # Weekday 9:00 local CrowdStrike Falcon daily report. Script and prompt live
+   # outside this public repo in ~/crowdstrike-daily (reports name employees).
+   launchd.user.agents.crowdstrike-daily.serviceConfig = {
+      Label = "io.portx.crowdstrike-daily";
+      ProgramArguments = [ "/bin/bash" "${homeDir}/crowdstrike-daily/run.sh" ];
+      StartCalendarInterval = map (day: { Weekday = day; Hour = 9; Minute = 0; }) [ 1 2 3 4 5 ];
+      StandardOutPath = "${homeDir}/crowdstrike-daily/reports/launchd.out.log";
+      StandardErrorPath = "${homeDir}/crowdstrike-daily/reports/launchd.err.log";
+   };
    security.pam.services.sudo_local.touchIdAuth = true;
 }
