@@ -66,6 +66,7 @@ in
          "font-anka-coder"
          "font-hack-nerd-font"
          "ghostty"
+         "google-chrome"
          "grandperspective"
          "hammerspoon"
          "maccy"
