@@ -71,7 +71,6 @@ in
                 /opt/homebrew/opt/ruby/bin
                 /opt/homebrew/bin
                 $path
-                /Users/christian.holton/ACLI
                 /Library/Nessus/run/sbin
             )
 
