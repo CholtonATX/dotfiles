@@ -52,6 +52,8 @@ in
         CLAUDE_CODE_NO_FLICKER = "1";
         # CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
         BASH_MAX_TIMEOUT_MS = "1800000";
+        # Skip npm package versions published less than 14 days ago (see update.sh).
+        NPM_CONFIG_MIN_RELEASE_AGE = "14";
     } // lib.optionalAttrs isDarwin {
         PYTORCH_ENABLE_MPS_FALLBACK = "1";
     };
@@ -166,7 +168,6 @@ in
             g = "git";
             cc = "cd ~/git && claude";
             gam = "${config.home.homeDirectory}/bin/gamadv-xtd3/gam";
-            condanightly = "cd ~ && conda install pytorch torchvision torchaudio -c pytorch-nightly && python importTorchTest.py";
         };
     };
 

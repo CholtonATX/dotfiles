@@ -40,3 +40,7 @@ chsh -s "$(command -v zsh)"
 ## Updating
 
 Edit the config, then run `./rebuild.sh`. It links the repo to `~/.dotfiles`, the path `home.nix` expects, and switches the config for the current OS.
+
+Nothing updates on its own: Nix inputs stay at the revisions in `flake.lock`, and Homebrew neither refreshes nor upgrades during a switch. To take updates, run `./update.sh` (weekly is a good cadence), review the `flake.lock` diff, then run `./rebuild.sh`. `update.sh` locks each input to the commit its branch held 14 days ago (`MIN_AGE_DAYS` changes that), so a bad release has time to be caught before it gets here. Use it instead of `nix flake update`, which takes the newest commits.
+
+Homebrew packages change only when you run `brew upgrade` yourself; Homebrew has no age limit, so anything upgraded is the latest release. Because a switch no longer refreshes Homebrew's package list, run `brew update` before adding a package that is newer than your last refresh. npm installs the newest version that is at least 14 days old (`NPM_CONFIG_MIN_RELEASE_AGE` in `home.nix`). Apps that update themselves, such as browsers and VS Code, are outside all of this.

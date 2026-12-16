@@ -41,7 +41,7 @@ in
    homebrew = {
       enable = true;
       onActivation.cleanup = "zap";    # remove anything not listed here
-      onActivation.autoUpdate = true;
+      onActivation.autoUpdate = false;
       onActivation.extraFlags = [ "--force" ];
       taps = [
          "atlassian/acli"
@@ -62,7 +62,7 @@ in
       ];
       casks = [
          "appcleaner"
-         "balenaetcher"
+         "etcher"
          "bbedit"
          "brave-browser"
          "caffeine"
