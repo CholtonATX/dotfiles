@@ -2,7 +2,7 @@
 
 let
     dotfiles = "${config.home.homeDirectory}/.dotfiles";
-    isDarwin = pkgs.stdenv.isDarwin;
+    isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
 in
 
 {
