@@ -62,6 +62,11 @@ in
         enable = true;
         autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
+        # Login shells (incl. non-interactive `zsh -l`) get Homebrew's env
+        # (PATH, MANPATH, HOMEBREW_PREFIX), replacing the installer's ~/.zprofile.
+        profileExtra = lib.optionalString isDarwin ''
+            eval "$(/opt/homebrew/bin/brew shellenv)"
+        '';
         initContent = ''
             bindkey '^f' autosuggest-accept
 

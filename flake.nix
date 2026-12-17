@@ -61,6 +61,11 @@
         {
           home-manager.useGlobalPkgs            = true;
           home-manager.useUserPackages          = true;
+          # Move pre-existing dotfiles (e.g. a Homebrew-installer ~/.zprofile)
+          # aside as <file>.hm-backup instead of aborting activation.
+          home-manager.backupFileExtension      = "hm-backup";
+          # Replace an existing .hm-backup rather than failing activation.
+          home-manager.overwriteBackup          = true;
           home-manager.users.${username} = import ./home.nix;
         }
         ];
